@@ -1,0 +1,309 @@
+<!-- navbar.html -->
+<nav class="bl-navbar">
+  <style>
+    /* Global reset for this component */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box; /* as requested */
+    }
+
+    .bl-navbar {
+     position: fixed; /* or use sticky if preferred */
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background: linear-gradient(90deg, #000000, #8E1616);
+    border-bottom: 2px solid #E8C999;
+    }
+body {
+    padding-top: 95px; /* prevent content overlap */
+  }
+    .bl-navbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Logo area */
+    .bl-logo {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+      color: #F8EEDF;
+    }
+
+    .bl-logo-placeholder {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      border: 2px solid #E8C999;
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      opacity: 0.85;
+    }
+
+    .bl-logo-text-main {
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bl-logo-text-sub {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    /* Desktop links */
+    .bl-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .bl-nav-link {
+      text-decoration: none;
+      color: #F8EEDF;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      position: relative;
+      padding-bottom: 0.2rem;
+    }
+
+    .bl-nav-link::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0%;
+      height: 2px;
+      background: #E8C999;
+      transition: width 0.25s ease;
+    }
+
+    .bl-nav-link:hover::after {
+      width: 100%;
+    }
+
+    /* Call button */
+    .bl-call-btn {
+      padding: 0.55rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid #E8C999;
+      background: #E8C999;
+      color: #000000;
+      font-size: 0.9rem;
+      font-weight: 600;
+      text-decoration: none;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      box-shadow: 0 0 0 1px rgba(0,0,0,0.4);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .bl-call-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 14px rgba(0,0,0,0.35);
+      background: #F8EEDF;
+    }
+
+    /* Hamburger button (mobile only) */
+    .bl-nav-toggle {
+      display: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.7);
+      background: #000000;
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .bl-nav-toggle-lines,
+    .bl-nav-toggle-lines::before,
+    .bl-nav-toggle-lines::after {
+      content: "";
+      display: block;
+      width: 18px;
+      height: 2px;
+      background: #F8EEDF;
+      border-radius: 999px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+      position: relative;
+    }
+
+    .bl-nav-toggle-lines::before {
+      position: absolute;
+      top: -6px;
+    }
+
+    .bl-nav-toggle-lines::after {
+      position: absolute;
+      top: 6px;
+    }
+
+    /* X state */
+    .bl-nav-toggle.is-open .bl-nav-toggle-lines {
+      transform: rotate(45deg);
+    }
+
+    .bl-nav-toggle.is-open .bl-nav-toggle-lines::before {
+      transform: rotate(-90deg);
+      top: 0;
+    }
+
+    .bl-nav-toggle.is-open .bl-nav-toggle-lines::after {
+      opacity: 0;
+    }
+
+    /* Mobile dropdown */
+    .bl-mobile-menu {
+      display: none;
+      background: #000000;
+      border-bottom: 2px solid #8E1616;
+    }
+
+    .bl-mobile-menu-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.7rem 1rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .bl-mobile-link-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .bl-mobile-link {
+      text-decoration: none;
+      color: #F8EEDF;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .bl-mobile-cta {
+      margin-top: 0.4rem;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .bl-mobile-menu.is-open {
+      display: block;
+    }
+
+    /* Responsive rules */
+    @media (max-width: 768px) {
+      .bl-nav-links {
+        display: none;
+      }
+
+      .bl-nav-toggle {
+        display: flex;
+      }
+
+      .bl-navbar-inner {
+        padding-inline: 1rem;
+      }
+
+      
+    }
+    .bl-logo-img {
+  height: 68px;   /* adjust as per your logo */
+  width: auto;
+  display: block;
+}
+  </style>
+
+  <div class="bl-navbar-inner">
+    <!-- Logo placeholder -->
+   <a href="index.html" class="bl-logo">
+  <img src="./images/logo-go.png" alt="Boomlift Rentals Gurgaon logo" class="bl-logo-img">
+</a>
+
+    <!-- Desktop links -->
+    <div class="bl-nav-links">
+      <a href="index.html" class="bl-nav-link">Home</a>
+      <a href="boom-lift-rentals.html" class="bl-nav-link">Boom Lift Rentals</a>
+      <a href="scissor-lift-rentals.html" class="bl-nav-link">Scissor Lift Rentals</a>
+      <a href="blog.html" class="bl-nav-link">Blog</a>
+      <a href="contact.html" class="bl-nav-link">Contact</a>
+      <!-- Call button (desktop) -->
+      <a href="tel:+910000000000" class="bl-call-btn">
+        Click to call us
+      </a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <button class="bl-nav-toggle" aria-label="Toggle navigation">
+      <span class="bl-nav-toggle-lines"></span>
+    </button>
+  </div>
+
+  <!-- Mobile dropdown menu -->
+  <div class="bl-mobile-menu">
+    <div class="bl-mobile-menu-inner">
+      <div class="bl-mobile-link-row">
+        <a href="index.html" class="bl-mobile-link">Home</a>
+      </div>
+      <div class="bl-mobile-link-row">
+        <a href="boom-lift-rentals.html" class="bl-mobile-link">Boom Lift Rentals</a>
+      </div>
+      <div class="bl-mobile-link-row">
+        <a href="scissor-lift-rentals.html" class="bl-mobile-link">Scissor Lift Rentals</a>
+      </div>
+      <div class="bl-mobile-link-row">
+        <a href="blog.html" class="bl-mobile-link">Blog</a>
+      </div>
+      <div class="bl-mobile-link-row">
+        <a href="contact.html" class="bl-mobile-link">Contact</a>
+      </div>
+
+      <div class="bl-mobile-cta">
+        <a href="tel:+910000000000" class="bl-call-btn">
+          Click to call us
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.querySelector('.bl-nav-toggle');
+      const mobileMenu = document.querySelector('.bl-mobile-menu');
+
+      if (!toggleBtn || !mobileMenu) return;
+
+      toggleBtn.addEventListener('click', function () {
+        const isOpen = toggleBtn.classList.contains('is-open');
+        if (isOpen) {
+          toggleBtn.classList.remove('is-open');
+          mobileMenu.classList.remove('is-open');
+        } else {
+          toggleBtn.classList.add('is-open');
+          mobileMenu.classList.add('is-open');
+        }
+      });
+    })();
+  </script>
+</nav>

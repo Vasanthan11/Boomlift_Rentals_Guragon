@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Boom Lift Rentals in Gurgaon – Articulated & Telescopic Lifts</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bl-red: #8E1616;
+      --bl-black: #000000;
+      --bl-gold: #E8C999;
+      --bl-cream: #F8EEDF;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #F8EEDF;
+      color: #241a15;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .band {
+      width: 100%;
+      padding: 2.4rem 1rem 3rem;
+    }
+
+    .band-hero {
+      padding-top: 1.7rem;
+      background: linear-gradient(120deg, #8E1616 0%, #5b0505 50%, #E8C999 100%);
+      color: #F8EEDF;
+    }
+
+    .band-info {
+      background: #F8EEDF;
+    }
+
+    .band-gallery {
+      background: #E8C999;
+    }
+
+    .band-cta {
+      background: #F8EEDF;
+      padding-bottom: 3.2rem;
+    }
+
+    .band-contact-inline {
+      background: transparent;
+      padding-bottom: 0;
+    }
+
+    .bl-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    section.page-section {
+      margin-bottom: 3.2rem;
+    }
+
+    /* BUTTONS */
+    .bl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(248,238,223,0.8);
+      background: var(--bl-cream);
+      color: var(--bl-red);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .bl-btn span {
+      font-size: 0.95rem;
+    }
+
+    .bl-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.5);
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .bl-btn--primary-red {
+      background: var(--bl-red);
+      color: var(--bl-cream);
+      border-color: rgba(248,238,223,0.9);
+    }
+
+    .bl-btn--primary-red:hover {
+      background: #a71c1c;
+    }
+
+    .bl-btn--ghost-red {
+      background: transparent;
+      color: #F8EEDF;
+      border-color: rgba(248,238,223,0.7);
+      box-shadow: none;
+    }
+
+    .bl-btn--ghost-red:hover {
+      background: rgba(248,238,223,0.12);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+
+    .bl-btn--outline-red {
+      background: transparent;
+      color: var(--bl-red);
+      border-color: rgba(142,22,22,0.6);
+      box-shadow: none;
+    }
+
+    .bl-btn--outline-red:hover {
+      background: rgba(142,22,22,0.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      color: var(--bl-red);
+    }
+
+    @media (max-width: 520px) {
+      .bl-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.reveal-from-left {
+      transform: translateX(-40px);
+    }
+
+    .reveal.reveal-from-right {
+      transform: translateX(40px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #8E1616;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+      color: #2b1812;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: #5e4536;
+      max-width: 640px;
+    }
+
+    .band-hero .section-eyebrow {
+      color: #F8EEDF;
+    }
+    .band-hero .section-title {
+      color: #F8EEDF;
+    }
+    .band-hero .section-subtitle {
+      color: #f6ddc6;
+    }
+
+    /* HERO LAYOUT */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-breadcrumbs {
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem;
+      color: #f3d7c0;
+      opacity: 0.9;
+    }
+
+    .hero-breadcrumbs a {
+      color: #F8EEDF;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 3px;
+    }
+
+    .hero-points {
+      margin-top: 1.2rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem 1.2rem;
+      font-size: 0.84rem;
+      color: #f6ddc6;
+    }
+
+    .hero-points strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.1rem;
+      color: #ffffff;
+    }
+
+    .hero-actions {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .hero-note {
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      color: #f3d7c0;
+    }
+
+    .hero-image-card {
+      background: #F8EEDF;
+      border-radius: 26px;
+      padding: 0.9rem;
+      box-shadow: 0 26px 50px rgba(0,0,0,0.45);
+      border: 1px solid rgba(248,238,223,0.9);
+    }
+
+    .hero-image-main {
+      border-radius: 20px;
+      overflow: hidden;
+      height: 260px;
+    }
+
+    .hero-image-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-image-meta {
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #5f4334;
+    }
+
+    .hero-image-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.32rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(142,22,22,0.4);
+      background: #F8EEDF;
+      color: #8E1616;
+    }
+
+    /* INFO CARDS */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .info-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1.1rem 1.1rem 1.2rem;
+      border: 1px solid rgba(142,22,22,0.16);
+      box-shadow: 0 14px 32px rgba(0,0,0,0.18);
+      font-size: 0.86rem;
+      color: #664b3a;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      min-height: 210px;
+    }
+
+    .info-card h3 {
+      font-size: 1rem;
+      color: #2b1812;
+    }
+
+    .info-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8E1616;
+    }
+
+    .info-list {
+      margin-top: 0.25rem;
+      padding-left: 1rem;
+      list-style: disc;
+      font-size: 0.82rem;
+    }
+
+    .info-footer {
+      margin-top: auto;
+      font-size: 0.78rem;
+      color: #a07848;
+    }
+
+    /* GALLERY SECTION */
+    .gallery-layout {
+      background: #F8EEDF;
+      border-radius: 22px;
+      padding: 1.4rem 1.3rem 1.5rem;
+      border: 1px solid rgba(142,22,22,0.22);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+    }
+
+    .gallery-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-header-row p {
+      font-size: 0.86rem;
+      color: #5f4334;
+      max-width: 520px;
+    }
+
+    .gallery-main {
+      border-radius: 18px;
+      overflow: hidden;
+      height: 660px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(142,22,22,0.22);
+      background: #000;
+      cursor: pointer; /* clickable to open form */
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .gallery-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+      opacity: 0.8;
+      background: none;
+      padding: 0;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 70px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-thumb.active {
+      border-color: var(--bl-red);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .gallery-caption {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #5f4334;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* CTA SECTION */
+    .cta-block {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 1.6rem 1.5rem 1.7rem;
+      border: 1px solid rgba(142,22,22,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 1.3rem;
+      align-items: center;
+    }
+
+    .cta-block h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+      color: #2b1812;
+    }
+
+    .cta-block p {
+      font-size: 0.9rem;
+      color: #5f4334;
+      max-width: 520px;
+    }
+
+    .cta-list {
+      margin-top: 0.8rem;
+      font-size: 0.84rem;
+      color: #5f4334;
+      list-style: disc;
+      padding-left: 1.1rem;
+    }
+
+    .cta-actions {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .cta-side-card {
+      background: #F8EEDF;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(142,22,22,0.18);
+      font-size: 0.84rem;
+      color: #5f4334;
+    }
+
+    .cta-side-card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #2b1812;
+      font-size: 0.9rem;
+    }
+
+    /* MODAL */
+    .bl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1500;
+    }
+
+    .bl-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .bl-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 95vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      background: transparent;
+      position: relative;
+    }
+
+    .bl-modal-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      z-index: 2000;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.9);
+      background: rgba(0,0,0,0.8);
+      color: #F8EEDF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .bl-modal-close:hover {
+      background: rgba(232,201,153,0.15);
+      transform: translateY(-1px);
+    }
+
+    #navbarContainer,
+    #footerContainer {
+      width: 100%;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-layout,
+      .cta-block {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-layout {
+        gap: 1.7rem;
+      }
+
+      .hero-image-card {
+        order: -1;
+      }
+
+      .info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .band {
+        padding-inline: 0.9rem;
+      }
+
+      .hero-points {
+        grid-template-columns: 1fr;
+      }
+
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-main {
+        height: 220px;
+      }
+
+      .gallery-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-block {
+        padding: 1.4rem 1.2rem 1.6rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .section-subtitle {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbarContainer"></div>
+
+  <main>
+
+    <!-- SECTION 1: HERO / BANNER -->
+    <section class="band band-hero">
+      <div class="bl-shell page-section reveal reveal-from-left hero-layout">
+        <div>
+          <p class="hero-breadcrumbs">
+            <a href="index.html">Home</a> / Boom Lift Rentals
+          </p>
+
+          <div class="section-header">
+            <div class="section-eyebrow">Boom lift rentals in gurgaon</div>
+            <h1 class="section-title">Articulated & telescopic boom lifts for safe work at height.</h1>
+            <p class="section-subtitle">
+              Rent modern boom lifts with experienced operators for façade works, glazing, painting, industrial
+              shutdowns and infrastructure projects across Gurgaon and Delhi NCR.
+            </p>
+          </div>
+
+          <div class="hero-points">
+            <div>
+              <strong>10–40 m working height</strong>
+              Straight and articulated booms to match your reach and outreach needs.
+            </div>
+            <div>
+              <strong>Electric & diesel options</strong>
+              Indoor, outdoor and rough-terrain configurations depending on your site.
+            </div>
+            <div>
+              <strong>Operator & support team</strong>
+              Trained operators with safety briefings and quick response for issues.
+            </div>
+            <div>
+              <strong>Flexible rental plans</strong>
+              Daily, weekly, monthly and project-based pricing options available.
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="bl-btn bl-btn--primary-red js-open-enquiry">
+             
+              Click here to get a boom lift quote
+            </button>
+            <button class="bl-btn bl-btn--ghost-red js-open-enquiry">
+              
+              Click here to send boom lift details
+            </button>
+          </div>
+
+          <p class="hero-note">
+            Share your site address, working height and job duration – our team will recommend the right
+            boom lift and send you a personalised quotation.
+          </p>
+        </div>
+
+        <aside class="hero-image-card reveal reveal-from-right">
+          <div class="hero-image-main js-open-enquiry">
+            <img src="./images/006.webp" alt="Boom lift working at height on a commercial building">
+          </div>
+          <div class="hero-image-meta">
+            <div style="font-size:0.8rem;">
+              High-reach boom lifts deployed for façade, glass and signage work across Gurgaon.
+            </div>
+            <div class="hero-image-badge">
+              BOOM LIFTS • GURGAON
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: BOOM LIFT TYPES & BENEFITS -->
+    <section class="band band-info">
+      <div class="bl-shell page-section reveal">
+        <div class="section-header">
+          <div class="section-eyebrow">Choose the right boom lift</div>
+          <h2 class="section-title">Different boom lift configurations for different jobs.</h2>
+          <p class="section-subtitle">
+            We help you pick the correct boom lift based on reach, outreach, power source and site conditions,
+            so your team can work efficiently and safely at height.
+          </p>
+        </div>
+
+        <div class="info-grid">
+          <article class="info-card">
+            <div class="info-tag">Articulated boom lifts</div>
+            <h3>Maneuver around obstacles</h3>
+            <p>
+              Ideal for jobs where you need to reach over canopies, ducts, structures or other obstructions,
+              such as atriums, plants and complex façades.
+            </p>
+            <ul class="info-list">
+              <li>Great for “up-and-over” access.</li>
+              <li>Suitable for congested work areas.</li>
+            </ul>
+            <div class="info-footer">
+              Typical heights: 12–26 m, indoor & outdoor options.
+            </div>
+            <div style="margin-top:0.7rem;">
+              <button class="bl-btn bl-btn--outline-red js-open-enquiry">
+               
+                Click here to book articulated booms
+              </button>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-tag">Telescopic boom lifts</div>
+            <h3>Maximum horizontal reach</h3>
+            <p>
+              Best suited for long outreach jobs such as industrial plants, refineries, bridges and large
+              commercial buildings where straight reach is critical.
+            </p>
+            <ul class="info-list">
+              <li>High working heights with strong outreach.</li>
+              <li>Excellent for outdoor heavy-duty work.</li>
+            </ul>
+            <div class="info-footer">
+              Typical heights: 20–40 m, mostly diesel-powered.
+            </div>
+            <div style="margin-top:0.7rem;">
+              <button class="bl-btn bl-btn--outline-red js-open-enquiry">
+               
+                Click here to rent telescopic booms
+              </button>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-tag">Truck-mounted & specials</div>
+            <h3>Mobile access for multiple sites</h3>
+            <p>
+              When your crew needs to move between locations quickly – such as signage, utilities, lighting
+              or tree trimming – truck-mounted booms are a smart choice.
+            </p>
+            <ul class="info-list">
+              <li>Fast mobilisation between sites.</li>
+              <li>Ideal for short-duration work windows.</li>
+            </ul>
+            <div class="info-footer">
+              Compact set-up with on-road mobility.
+            </div>
+            <div style="margin-top:0.7rem;">
+              <button class="bl-btn bl-btn--outline-red js-open-enquiry">
+               
+                Click here to plan mobile boom jobs
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: IMAGE GALLERY -->
+    <section class="band band-gallery">
+      <div class="bl-shell page-section reveal reveal-from-right">
+        <div class="section-header">
+          <div class="section-eyebrow">Boom lift gallery</div>
+          <h2 class="section-title">Boom lifts in action across Gurgaon projects.</h2>
+          <p class="section-subtitle">
+            Explore real-world photos of our boom lifts working at height on construction, maintenance and
+            infrastructure jobs. Click any image below to see it in the large preview – and open the enquiry form.
+          </p>
+        </div>
+
+        <div class="gallery-layout">
+          <div class="gallery-header-row">
+            <p>
+              These images showcase articulated and telescopic boom lifts used for façade glazing, glass
+              replacement, painting, signboard installation, MEP works and more.
+            </p>
+            <button class="bl-btn bl-btn--outline-red js-open-enquiry">
+             
+              Click here to share your site photos
+            </button>
+          </div>
+
+          <!-- main image also opens enquiry form -->
+          <div class="gallery-main js-open-enquiry">
+  <img id="galleryMainImage" src="./images/006.webp" alt="Boom lift working on commercial façade">
+</div>
+
+<div class="gallery-thumbs" id="galleryThumbs">
+  <button class="gallery-thumb js-open-enquiry active"
+          data-src="./images/006.webp"
+          data-caption="Articulated boom lift accessing a commercial façade in Gurgaon.">
+    <img src="./images/006.webp" alt="Boom lift façade work">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/bb0.jpg"
+          data-caption="Telescopic boom lift used for signage and branding installation.">
+    <img src="./images/bb0.jpg" alt="Telescopic boom signage work">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/bb3.webp"
+          data-caption="High-reach boom lift during industrial maintenance shutdown.">
+    <img src="./images/bb3.webp" alt="Boom lift industrial job">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/bb2.webp"
+          data-caption="Night-time boom lift deployment with lighting support.">
+    <img src="./images/bb2.webp" alt="Boom lift at night">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/004.webp"
+          data-caption="Boom lift used for glass replacement and sealant work.">
+    <img src="./images/004.webp" alt="Boom lift glass replacement">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/boo-02.jpg"
+          data-caption="Outdoor boom lift working along an industrial pipeline corridor.">
+    <img src="./images/boo-02.jpg" alt="Boom lift pipeline corridor">
+  </button>
+</div>
+
+
+          <div class="gallery-caption">
+            <span id="galleryCaption">
+              Articulated boom lift accessing a commercial façade in Gurgaon.
+            </span>
+            <span style="font-size:0.78rem; text-align:right;">
+              Click any thumbnail to change the view and open the enquiry form.
+            </span>
+          </div>
+        </div>
+
+        <div style="margin-top:1.4rem; text-align:center;">
+          <button class="bl-btn bl-btn--outline-red js-open-enquiry">
+           
+            Click here to request a boom lift site visit
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: CTA / FINAL -->
+    <section class="band band-cta">
+      <div class="bl-shell page-section reveal reveal-from-left">
+        <div class="cta-block">
+          <div>
+            <h2>Need a boom lift on your site in Gurgaon?</h2>
+            <p>
+              Whether you’re planning a short maintenance shutdown or a long construction program,
+              we’ll help you size, select and schedule the correct boom lifts for your work at height.
+            </p>
+
+            <ul class="cta-list">
+              <li>Share location, working height and type of work.</li>
+              <li>Get tailored boom lift options and pricing.</li>
+              <li>Confirm dates, operator needs and shift timings.</li>
+              <li>We mobilise machines and stay on call for support.</li>
+            </ul>
+
+            <div class="cta-actions">
+              <button class="bl-btn bl-btn--primary-red js-open-enquiry">
+               
+                Click here to send your boom lift enquiry
+              </button>
+              <a href="tel:+919999999999" class="bl-btn bl-btn--outline-red">
+                <span>📞</span>
+                Click here to talk to our boom lift team
+              </a>
+            </div>
+          </div>
+
+          <aside class="cta-side-card">
+            <strong>“They helped us pick the right boom quickly.”</strong>
+            Site engineers and facility managers across Gurgaon rely on our team to suggest
+            the right articulated or telescopic boom, coordinate mobilisation and support
+            their crews through completion of the job.
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE CONTACT FORM AT BOTTOM -->
+    <section class="band band-contact-inline">
+      <div id="inlineContactForm" class="reveal"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footerContainer"></div>
+
+  <!-- MODAL FOR CONTACT FORM -->
+  <div class="bl-modal-backdrop" id="enquiryModal" aria-hidden="true">
+    <div class="bl-modal">
+      <button class="bl-modal-close" id="enquiryModalClose" aria-label="Close enquiry form">✕</button>
+      <div class="bl-modal-body" id="enquiryModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // LOAD NAVBAR, FOOTER, INLINE CONTACT FORM
+    (function loadFragments() {
+      function loadInto(url, selector, callback) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            el.innerHTML = html;
+            if (typeof callback === "function") callback();
+          })
+          .catch(err => console.error("Error loading fragment:", url, err));
+      }
+
+      loadInto("navbar.html", "#navbarContainer", initNavbarToggle);
+      loadInto("footer.html", "#footerContainer");
+      loadInto("contact-form.html", "#inlineContactForm");
+    })();
+
+    // NAVBAR HAMBURGER
+    function initNavbarToggle() {
+      const navbarRoot = document.querySelector("#navbarContainer");
+      if (!navbarRoot) return;
+
+      const toggleBtn = navbarRoot.querySelector(".bl-nav-toggle");
+      const mobileMenu = navbarRoot.querySelector(".bl-mobile-menu");
+
+      if (!toggleBtn || !mobileMenu) return;
+
+      toggleBtn.addEventListener("click", function () {
+        const isOpen = toggleBtn.classList.contains("is-open");
+        if (isOpen) {
+          toggleBtn.classList.remove("is-open");
+          mobileMenu.classList.remove("is-open");
+        } else {
+          toggleBtn.classList.add("is-open");
+          mobileMenu.classList.add("is-open");
+        }
+      });
+    }
+
+    // MODAL + CONTACT FORM
+    (function setupModal() {
+      const modal = document.getElementById("enquiryModal");
+      const modalBody = document.getElementById("enquiryModalBody");
+      const closeBtn = document.getElementById("enquiryModalClose");
+      let formLoaded = false;
+
+      function openModal() {
+        if (!formLoaded) {
+          fetch("contact-form.html")
+            .then(res => res.text())
+            .then(html => {
+              modalBody.innerHTML = html;
+              formLoaded = true;
+            })
+            .catch(err => console.error("Error loading contact form:", err));
+        }
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      // All "Click here to..." buttons and any element with .js-open-enquiry
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".js-open-enquiry")) {
+          // let the gallery thumb still change image; we just also open the form
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+      }
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+    })();
+
+    // GALLERY LOGIC
+    (function boomGallery() {
+      const mainImg = document.getElementById("galleryMainImage");
+      const captionEl = document.getElementById("galleryCaption");
+      const thumbs = document.querySelectorAll(".gallery-thumb");
+
+      if (!mainImg || !captionEl || !thumbs.length) return;
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener("click", function () {
+          const src = thumb.getAttribute("data-src");
+          const caption = thumb.getAttribute("data-caption") || "";
+          if (src) {
+            mainImg.src = src;
+          }
+          captionEl.textContent = caption;
+          thumbs.forEach(t => t.classList.remove("active"));
+          thumb.classList.add("active");
+        });
+      });
+    })();
+
+    // SCROLL REVEAL
+    (function scrollReveal() {
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach(el => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      revealEls.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

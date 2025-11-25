@@ -1,0 +1,469 @@
+<!-- contact-form.html -->
+<section class="bl-enquiry-wrapper">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    .bl-enquiry-wrapper {
+      width: 100%;
+      padding: 2rem 1rem;
+      background: radial-gradient(circle at top left, #E8C999 0, #F8EEDF 40%, #000000 120%);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      justify-content: center;
+    }
+
+    .bl-enquiry-card {
+      width: 100%;
+      max-width: 1120px;
+      background: #ffffff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      display: flex;
+      min-height: 520px;
+    }
+
+    /* LEFT PANEL */
+    .bl-enquiry-left {
+      flex: 0 0 46%;
+      position: relative;
+      background-image: url("./images/sci03.jpg");
+      background-size: cover;
+      background-position: center;
+      color: #F8EEDF;
+    }
+
+    .bl-enquiry-left::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(160deg, rgba(0,0,0,0.85), rgba(142,22,22,0.65));
+    }
+
+    .bl-enquiry-left-inner {
+      position: relative;
+      z-index: 1;
+      padding: 1.75rem 1.9rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 1.25rem;
+    }
+
+    .bl-enquiry-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.7);
+      background: rgba(0,0,0,0.5);
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .bl-enquiry-tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #4ade80;
+    }
+
+    .bl-enquiry-left-title {
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.3;
+    }
+
+    .bl-enquiry-left-text {
+      font-size: 0.92rem;
+      opacity: 0.9;
+      max-width: 320px;
+    }
+
+    .bl-enquiry-left-meta {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #E8C999;
+    }
+
+    .bl-enquiry-left-highlight {
+      font-weight: 600;
+    }
+
+    .bl-enquiry-left-contact {
+      margin-top: 0.5rem;
+      font-size: 0.85rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .bl-enquiry-left-contact span {
+      display: block;
+    }
+
+    /* RIGHT PANEL - FORM */
+    .bl-enquiry-right {
+      flex: 1;
+      padding: 2rem 2.25rem;
+      background: #F8EEDF;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .bl-enquiry-heading-group small {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #8E1616;
+      font-weight: 600;
+    }
+
+    .bl-enquiry-heading-group h2 {
+      margin-top: 0.3rem;
+      font-size: 1.4rem;
+      color: #000000;
+    }
+
+    .bl-enquiry-heading-group p {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+      color: #333333;
+      max-width: 460px;
+    }
+
+    .bl-enquiry-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.8rem;
+    }
+
+    .bl-enquiry-badge {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      border: 1px dashed rgba(142,22,22,0.6);
+      color: #8E1616;
+      background: rgba(232,201,153,0.35);
+    }
+
+    .bl-enquiry-form {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.1rem;
+    }
+
+    .bl-enquiry-form-full {
+      grid-column: 1 / -1;
+    }
+
+    .bl-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .bl-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #3a2a22;
+    }
+
+    .bl-label sup {
+      color: #8E1616;
+    }
+
+    .bl-input,
+    .bl-select {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(0,0,0,0.12);
+      padding: 0.6rem 0.75rem;
+      font-size: 0.9rem;
+      background: #ffffff;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .bl-input:focus,
+    .bl-select:focus {
+      border-color: #8E1616;
+      box-shadow: 0 0 0 1px rgba(142,22,22,0.35);
+      background: #ffffff;
+    }
+
+    .bl-select {
+      appearance: none;
+      -moz-appearance: none;
+      -webkit-appearance: none;
+      background-image: linear-gradient(45deg, transparent 50%, #8E1616 50%), 
+                        linear-gradient(135deg, #8E1616 50%, transparent 50%);
+      background-position: calc(100% - 16px) calc(50% - 3px),
+                           calc(100% - 11px) calc(50% - 3px);
+      background-size: 6px 6px, 6px 6px;
+      background-repeat: no-repeat;
+    }
+
+    .bl-submit-row {
+      margin-top: 0.5rem;
+      display: flex;
+      justify-content: flex-start;
+    }
+
+    .bl-submit-btn {
+      border: none;
+      border-radius: 999px;
+      background: #8E1616;
+      color: #F8EEDF;
+      padding: 0.8rem 1.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 14px 30px rgba(0,0,0,0.45);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .bl-submit-btn span {
+      font-size: 1.05rem;
+    }
+
+    .bl-submit-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.55);
+      background: #a31a1a;
+    }
+
+    .bl-submit-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.4);
+    }
+
+    /* Small helper text under form if needed */
+    .bl-form-note {
+      margin-top: 0.3rem;
+      font-size: 0.75rem;
+      color: #5f4b3b;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      .bl-enquiry-card {
+        flex-direction: column;
+      }
+
+      .bl-enquiry-left {
+        display: none; /* mobile: only form */
+      }
+
+      .bl-enquiry-right {
+        padding: 1.7rem 1.3rem 1.8rem;
+      }
+
+      .bl-enquiry-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .bl-enquiry-wrapper {
+        padding: 1.5rem 0.8rem;
+      }
+
+      .bl-enquiry-right {
+        border-radius: 0;
+      }
+
+      .bl-enquiry-card {
+        border-radius: 16px;
+        box-shadow: 0 16px 40px rgba(0,0,0,0.4);
+      }
+    }
+  </style>
+
+  <div class="bl-enquiry-card">
+    <!-- LEFT SIDE / INFO + IMAGE -->
+    <aside class="bl-enquiry-left">
+      <div class="bl-enquiry-left-inner">
+        <div class="bl-enquiry-tag">
+          <span class="bl-enquiry-tag-dot"></span>
+          <span>Instant rental support</span>
+        </div>
+
+        <div>
+          <h3 class="bl-enquiry-left-title">
+            Boom & scissor lift rentals<br>
+            for projects across Gurgaon.
+          </h3>
+          <p class="bl-enquiry-left-text">
+            From malls and warehouses to infrastructure works, we supply
+            reliable boom lifts, scissor lifts, man lifts, and cherry pickers
+            with trained operators and on-time support.
+          </p>
+        </div>
+
+        <div>
+          <p class="bl-enquiry-left-meta">
+            FAST RESPONSE • <span class="bl-enquiry-left-highlight">BEST RENTAL RATES</span> • PROFESSIONAL SUPPORT
+          </p>
+          <div class="bl-enquiry-left-contact">
+            <span><strong>Call:</strong> +91 99999 99999</span>
+            <span><strong>Email:</strong> info@boomliftrentalsgurgaon.com</span>
+            <span><strong>Working hours:</strong> Mon – Sat, 9:00 AM to 7:00 PM</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT SIDE / FORM -->
+    <div class="bl-enquiry-right">
+      <div class="bl-enquiry-heading-group">
+        <small>SEND US YOUR ENQUIRY</small>
+        <h2>Get your customised lift rental quote</h2>
+        <p>
+          Reach out to us for boom lifts, scissor lifts, and man lift rentals in Gurgaon.
+          Share your project details and we’ll respond with a tailored quotation.
+        </p>
+
+        <div class="bl-enquiry-badges">
+          <span class="bl-enquiry-badge">Fast response</span>
+          <span class="bl-enquiry-badge">Best rental rates</span>
+          <span class="bl-enquiry-badge">Professional support</span>
+        </div>
+      </div>
+
+      <form class="bl-enquiry-form" action="contact-form-handler.php" method="post">
+        <div class="bl-field">
+          <label class="bl-label" for="fullName">
+            Full name <sup>*</sup>
+          </label>
+          <input
+            type="text"
+            id="fullName"
+            name="full_name"
+            class="bl-input"
+            placeholder="Enter your full name"
+            required
+          >
+        </div>
+
+        <div class="bl-field">
+          <label class="bl-label" for="email">
+            Email address <sup>*</sup>
+          </label>
+          <input
+            type="email"
+            id="email"
+            name="email"
+            class="bl-input"
+            placeholder="you@example.com"
+            required
+          >
+        </div>
+
+        <div class="bl-field">
+          <label class="bl-label" for="phone">
+            Contact number <sup>*</sup>
+          </label>
+          <input
+            type="tel"
+            id="phone"
+            name="contact_number"
+            class="bl-input"
+            placeholder="+91"
+            required
+          >
+        </div>
+
+        <div class="bl-field">
+          <label class="bl-label" for="area">
+            Area / location <sup>*</sup>
+          </label>
+          <input
+            type="text"
+            id="area"
+            name="area_location"
+            class="bl-input"
+            placeholder="Project site in Gurgaon / NCR"
+            required
+          >
+        </div>
+
+        <div class="bl-field bl-enquiry-form-full">
+          <label class="bl-label" for="equipment">
+            Select equipment <sup>*</sup>
+          </label>
+          <select id="equipment" name="equipment" class="bl-select" required>
+            <option value="">-- Select equipment --</option>
+            <option value="boom-lift">Boom lift</option>
+            <option value="scissor-lift">Scissor lift</option>
+            <option value="man-lift">Man lift</option>
+            <option value="cherry-picker">Cherry picker</option>
+            <option value="others">Others</option>
+          </select>
+        </div>
+
+        <div class="bl-field bl-enquiry-form-full">
+          <label class="bl-label" for="message">
+            Additional requirements (optional)
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            class="bl-input"
+            rows="3"
+            placeholder="Height required, duration of rental, site access details, etc."
+          ></textarea>
+        </div>
+
+        <div class="bl-enquiry-form-full bl-submit-row">
+          <button type="submit" class="bl-submit-btn">
+            <span>↗</span>
+            Click here to get your quote
+          </button>
+        </div>
+
+        <p class="bl-form-note bl-enquiry-form-full">
+          By submitting this form, you agree to be contacted by BoomLift Rentals Gurgaon regarding your enquiry.
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Simple helper to add a "has-value" state if needed later for styling
+    (function () {
+      const inputs = document.querySelectorAll(
+        '.bl-enquiry-form .bl-input, .bl-enquiry-form .bl-select'
+      );
+
+      inputs.forEach(function (input) {
+        input.addEventListener('blur', function () {
+          if (input.value.trim() !== "") {
+            input.classList.add('has-value');
+          } else {
+            input.classList.remove('has-value');
+          }
+        });
+      });
+    })();
+  </script>
+</section>

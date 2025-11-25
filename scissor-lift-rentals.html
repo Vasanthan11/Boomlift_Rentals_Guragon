@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scissor Lift Rentals in Gurgaon – Indoor & Outdoor Platforms</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bl-red: #8E1616;
+      --bl-black: #000000;
+      --bl-gold: #E8C999;
+      --bl-cream: #F8EEDF;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #F8EEDF;
+      color: #241a15;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .band {
+      width: 100%;
+      padding: 2.4rem 1rem 3rem;
+    }
+
+    .band-hero {
+      padding-top: 1.7rem;
+      background: radial-gradient(circle at top left, #E8C999 0%, #F8EEDF 35%, rgba(142,22,22,0.8) 110%);
+    }
+
+    .band-uses {
+      background: #F8EEDF;
+    }
+
+    .band-specs {
+      background: linear-gradient(130deg, #8E1616 0%, #5b0505 55%, #8E1616 100%);
+      color: #F8EEDF;
+    }
+
+    .band-gallery {
+      background: #E8C999;
+    }
+
+    .band-cta {
+      background: #F8EEDF;
+      padding-bottom: 3.2rem;
+    }
+
+    .band-contact-inline {
+      background: transparent;
+      padding-bottom: 0;
+    }
+
+    .bl-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    section.page-section {
+      margin-bottom: 3.2rem;
+    }
+
+    /* BUTTONS */
+    .bl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(142,22,22,0.35);
+      background: var(--bl-red);
+      color: var(--bl-cream);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .bl-btn span {
+      font-size: 0.95rem;
+    }
+
+    .bl-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 16px 32px rgba(0,0,0,0.48);
+      background: #a71c1c;
+      border-color: rgba(232,201,153,0.9);
+    }
+
+    .bl-btn--light {
+      background: #F8EEDF;
+      color: #8E1616;
+      border-color: rgba(232,201,153,0.9);
+    }
+
+    .bl-btn--light:hover {
+      background: #ffffff;
+    }
+
+    .bl-btn--ghost {
+      background: transparent;
+      color: var(--bl-red);
+      border-color: rgba(142,22,22,0.6);
+      box-shadow: none;
+    }
+
+    .bl-btn--ghost:hover {
+      background: rgba(142,22,22,0.08);
+      box-shadow: 0 8px 20px rgba(0,0,0,0.28);
+      color: var(--bl-red);
+    }
+
+    @media (max-width: 520px) {
+      .bl-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.reveal-from-left {
+      transform: translateX(-40px);
+    }
+
+    .reveal.reveal-from-right {
+      transform: translateX(40px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+
+    /* SECTION HEADERS */
+    .section-header {
+      margin-bottom: 1.5rem;
+    }
+
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #8E1616;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.5rem;
+      margin-bottom: 0.35rem;
+      color: #2b1812;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: #5e4536;
+      max-width: 640px;
+    }
+
+    .band-specs .section-eyebrow {
+      color: #F8EEDF;
+    }
+
+    .band-specs .section-title {
+      color: #F8EEDF;
+    }
+
+    .band-specs .section-subtitle {
+      color: #f6ddc6;
+    }
+
+    /* HERO – different layout + animated tag strip */
+    .hero-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .hero-breadcrumbs {
+      font-size: 0.8rem;
+      margin-bottom: 0.6rem;
+      color: #7e5642;
+    }
+
+    .hero-breadcrumbs a {
+      color: #8E1616;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    .hero-title {
+      font-size: 1.9rem;
+      margin-bottom: 0.8rem;
+      color: #2b1812;
+    }
+
+    .hero-title span {
+      color: #8E1616;
+    }
+
+    .hero-subtitle {
+      color: #5f4334;
+      font-size: 0.96rem;
+      max-width: 520px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-strip-wrapper {
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid rgba(142,22,22,0.18);
+      background: rgba(248,238,223,0.95);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-strip {
+      display: inline-flex;
+      gap: 1.2rem;
+      padding: 0.48rem 0.9rem;
+      animation: slideTags 16s linear infinite;
+      white-space: nowrap;
+    }
+
+    .hero-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8E1616;
+    }
+
+    @keyframes slideTags {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .hero-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.8rem 1.2rem;
+      font-size: 0.85rem;
+      color: #5f4334;
+    }
+
+    .hero-list strong {
+      display: block;
+      font-size: 0.9rem;
+      color: #2b1812;
+      margin-bottom: 0.1rem;
+    }
+
+    .hero-actions {
+      margin-top: 1.4rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+
+    .hero-note {
+      margin-top: 0.9rem;
+      font-size: 0.8rem;
+      color: #6b5140;
+    }
+
+    .hero-image-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 0.9rem;
+      box-shadow: 0 22px 44px rgba(0,0,0,0.35);
+      border: 1px solid rgba(232,201,153,0.8);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-image-main {
+      border-radius: 18px;
+      overflow: hidden;
+      height: 250px;
+      cursor: pointer;
+    }
+
+    .hero-image-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.4s ease-out;
+    }
+
+    .hero-image-main:hover img {
+      transform: scale(1.06);
+    }
+
+    .hero-badge-floating {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(142,22,22,0.9);
+      color: #F8EEDF;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.11em;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.4);
+      animation: floatBadge 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatBadge {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .hero-image-meta {
+      margin-top: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.78rem;
+      color: #5f4334;
+    }
+
+    /* USE CASE SECTION – new layout like screenshot */
+    .uses-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .uses-left {
+      padding-right: 1rem;
+    }
+
+    .uses-left .section-eyebrow {
+      letter-spacing: 0.18em;
+    }
+
+    .uses-left .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .uses-text-main {
+      font-size: 0.95rem;
+      color: #5f4334;
+      max-width: 620px;
+    }
+
+    .uses-text-main p + p {
+      margin-top: 0.8rem;
+    }
+
+    .uses-cta-wrap {
+      margin-top: 1.4rem;
+    }
+
+    .uses-cta-wrap .bl-btn {
+      padding-inline: 1.7rem;
+      border-radius: 999px;
+      box-shadow: 0 20px 35px rgba(0,0,0,0.25);
+    }
+
+    .uses-right {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .uses-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.1rem;
+      max-width: 420px;
+      width: 100%;
+    }
+
+    .uses-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 1.05rem 1.05rem 1.2rem;
+      border: 1px solid rgba(142,22,22,0.12);
+      box-shadow: 0 16px 30px rgba(0,0,0,0.16);
+      font-size: 0.86rem;
+      color: #664b3a;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .uses-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.22);
+    }
+
+    .uses-card h3 {
+      font-size: 0.98rem;
+      color: #2b1812;
+    }
+
+    .uses-tag {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #8E1616;
+    }
+
+    .uses-note {
+      font-size: 0.8rem;
+      color: #a07848;
+      margin-top: auto;
+    }
+
+    /* SPECS SECTION – RED BACKGROUND */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1.4rem;
+    }
+
+    .spec-card {
+      background: rgba(0,0,0,0.16);
+      border-radius: 18px;
+      padding: 1rem 1rem 1.1rem;
+      border: 1px solid rgba(248,238,223,0.35);
+      font-size: 0.86rem;
+      color: #f6ddc6;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .spec-range {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #F8EEDF;
+    }
+
+    .spec-card h3 {
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .spec-highlight {
+      font-size: 0.9rem;
+      color: #F8EEDF;
+    }
+
+    .spec-meta {
+      margin-top: auto;
+      font-size: 0.8rem;
+      color: #f3d7c0;
+    }
+
+    .spec-info {
+      margin-top: 1.4rem;
+      font-size: 0.86rem;
+      color: #f6ddc6;
+      max-width: 640px;
+    }
+
+    /* GALLERY SECTION */
+    .gallery-layout {
+      background: #F8EEDF;
+      border-radius: 22px;
+      padding: 1.4rem 1.3rem 1.6rem;
+      border: 1px solid rgba(142,22,22,0.22);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+    }
+
+    .gallery-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .gallery-header-row p {
+      font-size: 0.86rem;
+      color: #5f4334;
+      max-width: 520px;
+    }
+
+    .gallery-main {
+      border-radius: 18px;
+      overflow: hidden;
+      height: 750px;
+      margin-bottom: 1rem;
+      border: 1px solid rgba(142,22,22,0.22);
+      background: #000;
+      cursor: pointer;
+    }
+
+    .gallery-main img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.4s ease-out;
+    }
+
+    .gallery-main:hover img {
+      transform: scale(1.06);
+    }
+
+    .gallery-thumbs {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 0.6rem;
+    }
+
+    .gallery-thumb {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: border-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
+      opacity: 0.8;
+      padding: 0;
+      background: none;
+    }
+
+    .gallery-thumb img {
+      width: 100%;
+      height: 70px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-thumb.active {
+      border-color: var(--bl-red);
+      transform: translateY(-2px);
+      opacity: 1;
+    }
+
+    .gallery-caption {
+      margin-top: 0.6rem;
+      font-size: 0.8rem;
+      color: #5f4334;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    /* CTA / FINAL SECTION */
+    .cta-block {
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 1.6rem 1.5rem 1.7rem;
+      border: 1px solid rgba(142,22,22,0.16);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.22);
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1.1fr);
+      gap: 1.3rem;
+      align-items: center;
+    }
+
+    .cta-block h2 {
+      font-size: 1.4rem;
+      margin-bottom: 0.4rem;
+      color: #2b1812;
+    }
+
+    .cta-block p {
+      font-size: 0.9rem;
+      color: #5f4334;
+      max-width: 520px;
+    }
+
+    .cta-list {
+      margin-top: 0.8rem;
+      font-size: 0.84rem;
+      color: #5f4334;
+      list-style: disc;
+      padding-left: 1.1rem;
+    }
+
+    .cta-actions {
+      margin-top: 1.1rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    .cta-side-card {
+      background: #F8EEDF;
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      border: 1px solid rgba(142,22,22,0.18);
+      font-size: 0.84rem;
+      color: #5f4334;
+    }
+
+    .cta-side-card strong {
+      display: block;
+      margin-bottom: 0.25rem;
+      color: #2b1812;
+      font-size: 0.9rem;
+    }
+
+    /* MODAL */
+    .bl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1500;
+    }
+
+    .bl-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .bl-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 95vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      background: transparent;
+      position: relative;
+    }
+
+    .bl-modal-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      z-index: 2000;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.9);
+      background: rgba(0,0,0,0.8);
+      color: #F8EEDF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .bl-modal-close:hover {
+      background: rgba(232,201,153,0.15);
+      transform: translateY(-1px);
+    }
+
+    #navbarContainer,
+    #footerContainer {
+      width: 100%;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-layout,
+      .uses-layout,
+      .cta-block {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-layout {
+        gap: 1.7rem;
+      }
+
+      .hero-image-card {
+        order: -1;
+      }
+
+      .specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .gallery-thumbs {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .uses-left {
+        padding-right: 0;
+      }
+
+      .uses-right {
+        justify-content: flex-start;
+      }
+
+      .uses-grid {
+        max-width: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .band {
+        padding-inline: 0.9rem;
+      }
+
+      .hero-list {
+        grid-template-columns: 1fr;
+      }
+
+      .specs-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .gallery-main {
+        height: 220px;
+      }
+
+      .gallery-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .cta-block {
+        padding: 1.4rem 1.2rem 1.6rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .section-subtitle {
+        font-size: 0.88rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbarContainer"></div>
+
+  <main>
+
+    <!-- SECTION 1: HERO / BANNER -->
+    <section class="band band-hero">
+      <div class="bl-shell page-section hero-layout reveal reveal-from-left">
+        <div>
+          <p class="hero-breadcrumbs">
+            <a href="index.html">Home</a> / Scissor Lift Rentals
+          </p>
+
+          <h1 class="hero-title">
+            Scissor lift rentals for <span>safe indoor & outdoor access</span> in Gurgaon.
+          </h1>
+          <p class="hero-subtitle">
+            Hire electric and rough-terrain scissor lifts for fit-outs, warehousing, MEP installation,
+            painting and maintenance work at height across Gurgaon and Delhi NCR.
+          </p>
+
+          <!-- animated strip -->
+          <div class="hero-strip-wrapper">
+            <div class="hero-strip">
+              <div class="hero-tag">WAREHOUSE RACKING</div>
+              <div class="hero-tag">MEP INSTALLATION</div>
+              <div class="hero-tag">FALSE CEILING WORK</div>
+              <div class="hero-tag">MAINTENANCE & CLEANING</div>
+              <div class="hero-tag">SIGNAGE & LIGHTING</div>
+              <div class="hero-tag">WAREHOUSE RACKING</div>
+              <div class="hero-tag">MEP INSTALLATION</div>
+              <div class="hero-tag">FALSE CEILING WORK</div>
+            </div>
+          </div>
+
+          <div class="hero-list">
+            <div>
+              <strong>Platform heights from 6–16 m</strong>
+              Options for low warehouses, high bays and multi-level commercial spaces.
+            </div>
+            <div>
+              <strong>Electric & diesel scissors</strong>
+              Indoor battery models and outdoor rough-terrain units for open sites.
+            </div>
+            <div>
+              <strong>Guardrails & safety features</strong>
+              Clearly marked controls, guardrails and emergency lowering systems.
+            </div>
+            <div>
+              <strong>Flexible rental durations</strong>
+              Daily, weekly and monthly plans to match your site schedule.
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button class="bl-btn js-open-enquiry">
+              
+              Click here to get a scissor lift quote
+            </button>
+            <button class="bl-btn bl-btn--ghost js-open-enquiry">
+              
+              Click here to share scissor lift requirements
+            </button>
+          </div>
+
+          <p class="hero-note">
+            Tell us the working height, platform capacity and aisle width – we’ll suggest the right scissor lift
+            and share availability and pricing.
+          </p>
+        </div>
+
+        <aside class="hero-image-card reveal reveal-from-right">
+          <div class="hero-image-main js-open-enquiry">
+            <img src="./images/sci-005.jpg" alt="Scissor lift working inside a warehouse in Gurgaon">
+          </div>
+          <div class="hero-badge-floating">
+            SCISSOR LIFT RENTALS
+          </div>
+          <div class="hero-image-meta">
+            <div style="font-size:0.8rem;">
+              Electric scissor lifts used for indoor racking, lighting and sprinkler works.
+            </div>
+            <div style="font-size:0.78rem; text-align:right;">
+              Gurgaon • Indoor & outdoor applications
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SECTION 2: USE CASES & BENEFITS (fixed layout like screenshot) -->
+    <section class="band band-uses">
+      <div class="bl-shell page-section reveal">
+        <div class="uses-layout">
+          <div class="uses-left">
+            <div class="section-eyebrow">Where scissor lifts work best</div>
+            <h2 class="section-title">Perfect for stable vertical access and platform work.</h2>
+
+            <div class="uses-text-main">
+              <p>
+                Scissor lifts offer a safe, stable working platform for teams that need to move tools,
+                materials and people up and down repeatedly during the day.
+              </p>
+              <p>
+                From warehouses and factories to malls and exhibition centres, scissor lifts are the first
+                choice when you need straight vertical access with enough deck space for tools and materials.
+              </p>
+            </div>
+
+            <div class="uses-cta-wrap">
+              <button class="bl-btn js-open-enquiry">
+                
+                Click here to match a scissor lift to your site
+              </button>
+            </div>
+          </div>
+
+          <div class="uses-right">
+            <div class="uses-grid">
+              <article class="uses-card">
+                <div class="uses-tag">Warehousing & logistics</div>
+                <h3>Racking, lighting & sprinklers</h3>
+                <p>
+                  Install and maintain racking, warehouse lighting and sprinkler lines efficiently with
+                  compact electric scissor lifts.
+                </p>
+                <div class="uses-note">
+                  Popular in distribution centres and e-commerce warehouses.
+                </div>
+              </article>
+
+              <article class="uses-card">
+                <div class="uses-tag">Commercial & retail</div>
+                <h3>Fit-outs & false ceilings</h3>
+                <p>
+                  Ideal for false ceiling work, façade interiors, atrium decorations and signage within
+                  malls, showrooms and office spaces.
+                </p>
+                <div class="uses-note">
+                  Non-marking tyres and low noise models available.
+                </div>
+              </article>
+
+              <article class="uses-card">
+                <div class="uses-tag">Industrial & plants</div>
+                <h3>Maintenance & shutdowns</h3>
+                <p>
+                  Use rough-terrain scissor lifts for maintenance during plant shutdowns and outdoor
+                  industrial work where ground is uneven.
+                </p>
+                <div class="uses-note">
+                  Higher platform capacities for tools and spares.
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SPECIFICATIONS (RED BACKGROUND) -->
+    <section class="band band-specs">
+      <div class="bl-shell page-section reveal reveal-from-right">
+        <div class="section-header">
+          <div class="section-eyebrow">Scissor lift specifications</div>
+          <h2 class="section-title">Height, capacity and power options for every project.</h2>
+          <p class="section-subtitle">
+            Our scissor lift fleet covers low-level access platforms through to high-bay warehouse
+            machines, with both electric and diesel options.
+          </p>
+        </div>
+
+        <div class="specs-grid">
+          <article class="spec-card">
+            <div class="spec-range">Low-level scissors • 6–8 m</div>
+            <h3>Compact access for tight spaces</h3>
+            <p class="spec-highlight">
+              Perfect for low warehouses, corridors and smaller commercial interiors where space is limited.
+            </p>
+            <p>
+              Narrow chassis models with smaller turning radius for easy movement between aisles.
+            </p>
+            <div class="spec-meta">
+              Typically electric, ideal for indoor-only projects.
+            </div>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-range">Medium scissors • 8–12 m</div>
+            <h3>Most common fit-out choice</h3>
+            <p class="spec-highlight">
+              The go-to range for false ceiling work, MEP installations and indoor maintenance jobs.
+            </p>
+            <p>
+              Good balance between height, platform size and machine weight for mixed applications.
+            </p>
+            <div class="spec-meta">
+              Electric & hybrid options for low emissions.
+            </div>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-range">High-bay scissors • 12–16 m</div>
+            <h3>High rack & storage access</h3>
+            <p class="spec-highlight">
+              Designed for tall storage racks, large atriums and high-bay warehouses requiring extra reach.
+            </p>
+            <p>
+              Strong platforms for carrying both technicians and materials up to working height.
+            </p>
+            <div class="spec-meta">
+              Some models include deck extensions for extra outreach.
+            </div>
+          </article>
+
+          <article class="spec-card">
+            <div class="spec-range">Rough-terrain scissors</div>
+            <h3>Outdoor & construction sites</h3>
+            <p class="spec-highlight">
+              Diesel-powered scissor lifts with larger tyres for outdoor or partially prepared ground.
+            </p>
+            <p>
+              Great for façade work, outdoor utilities and construction zones where surfaces are uneven.
+            </p>
+            <div class="spec-meta">
+              Typically 10–16 m platforms with higher capacities.
+            </div>
+          </article>
+        </div>
+
+        <p class="spec-info">
+          Not sure which platform height or model you need? Share your working height, site
+          photos and usage duration – our team will guide you.  
+          <button class="bl-btn bl-btn--light js-open-enquiry" style="margin-top:0.7rem;">
+            
+            Click here to get help choosing a scissor lift
+          </button>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: IMAGE GALLERY -->
+    <section class="band band-gallery">
+      <div class="bl-shell page-section reveal reveal-from-left">
+        <div class="section-header">
+          <div class="section-eyebrow">Scissor lift gallery</div>
+          <h2 class="section-title">Real scissor lift jobs completed across Gurgaon.</h2>
+          <p class="section-subtitle">
+            Take a look at how scissor lifts are used on actual projects – from warehouse rack
+            installation to mall fit-outs and industrial maintenance.
+          </p>
+        </div>
+
+        <div class="gallery-layout">
+          <div class="gallery-header-row">
+            <p>
+              Click any image to see it in the main preview. When you’re ready, use the enquiry
+              button to tell us about your own scissor lift job.
+            </p>
+            <button class="bl-btn bl-btn--ghost js-open-enquiry">
+              
+              Click here to send us your project photos
+            </button>
+          </div>
+
+          <!-- main image also opens enquiry form -->
+          <div class="gallery-main js-open-enquiry">
+            <img id="galleryMainImage" src="./images/sci-005.jpg" alt="Scissor lift working inside a warehouse">
+          </div>
+
+          <div class="gallery-thumbs" id="galleryThumbs">
+  <button class="gallery-thumb js-open-enquiry active"
+          data-src="./images/sci-main.jpg"
+          data-caption="Electric scissor lift used during warehouse racking installation.">
+    <img src="./images/sci-main.jpg" alt="Warehouse racking with scissor lift">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/sci03.jpg"
+          data-caption="Scissor lift supporting false ceiling work in a retail store.">
+    <img src="./images/sci03.jpg" alt="False ceiling work using scissor lift">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/sci07.webp"
+          data-caption="Maintenance team accessing high-bay lighting with a scissor lift.">
+    <img src="./images/sci07.webp" alt="Lighting maintenance with scissor lift">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/sci08.webp"
+          data-caption="Outdoor scissor lift used for utilities and façade work.">
+    <img src="./images/sci08.webp" alt="Outdoor scissor lift usage">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/scnew2.jpg"
+          data-caption="Compact scissor lift working in a narrow aisle corridor.">
+    <img src="./images/scnew2.jpg" alt="Narrow aisle scissor lift">
+  </button>
+
+  <button class="gallery-thumb js-open-enquiry"
+          data-src="./images/scnew6.jpg"
+          data-caption="Scissor lift platform loaded with tools for MEP installation.">
+    <img src="./images/scnew6.jpg" alt="MEP works with scissor lift">
+  </button>
+</div>
+
+          <div class="gallery-caption">
+            <span id="galleryCaption">
+              Electric scissor lift used during warehouse racking installation.
+            </span>
+            <span style="font-size:0.78rem; text-align:right;">
+              Click any thumbnail to change the view and open the enquiry form.
+            </span>
+          </div>
+        </div>
+
+        <div style="margin-top:1.4rem; text-align:center;">
+          <button class="bl-btn bl-btn--ghost js-open-enquiry">
+            
+            Click here to request a scissor lift site visit
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: CTA / FINAL -->
+    <section class="band band-cta">
+      <div class="bl-shell page-section reveal reveal-from-right">
+        <div class="cta-block">
+          <div>
+            <h2>Plan your scissor lift rentals in Gurgaon with confidence.</h2>
+            <p>
+              We support contractors, warehouse teams and facility managers with dependable scissor
+              lift rentals, clear communication and responsive service throughout the job.
+            </p>
+
+            <ul class="cta-list">
+              <li>Share job details, height and expected duration.</li>
+              <li>Get options for platform height, power source and capacity.</li>
+              <li>Confirm dates, shift timings and operator needs.</li>
+              <li>We mobilise the scissor lift and remain on call for support.</li>
+            </ul>
+
+            <div class="cta-actions">
+              <button class="bl-btn js-open-enquiry">
+                
+                Click here to send your scissor lift enquiry
+              </button>
+              <a href="tel:+919999999999" class="bl-btn bl-btn--ghost">
+                <span>📞</span>
+                Click here to talk to our scissor lift team
+              </a>
+            </div>
+          </div>
+
+          <aside class="cta-side-card">
+            <strong>“Reliable support during our entire fit-out.”</strong>
+            Project teams in malls, office towers and warehouses across Gurgaon appreciate having a
+            scissor lift partner who understands site constraints, coordinates timely delivery and
+            remains available if plans change mid-project.
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE CONTACT FORM AT BOTTOM -->
+    <section class="band band-contact-inline">
+      <div id="inlineContactForm" class="reveal"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footerContainer"></div>
+
+  <!-- MODAL FOR CONTACT FORM -->
+  <div class="bl-modal-backdrop" id="enquiryModal" aria-hidden="true">
+    <div class="bl-modal">
+      <button class="bl-modal-close" id="enquiryModalClose" aria-label="Close enquiry form">✕</button>
+      <div class="bl-modal-body" id="enquiryModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // LOAD NAVBAR, FOOTER, INLINE CONTACT FORM
+    (function loadFragments() {
+      function loadInto(url, selector, callback) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            el.innerHTML = html;
+            if (typeof callback === "function") callback();
+          })
+          .catch(err => console.error("Error loading fragment:", url, err));
+      }
+
+      loadInto("navbar.html", "#navbarContainer", initNavbarToggle);
+      loadInto("footer.html", "#footerContainer");
+      loadInto("contact-form.html", "#inlineContactForm");
+    })();
+
+    // NAVBAR HAMBURGER
+    function initNavbarToggle() {
+      const navbarRoot = document.querySelector("#navbarContainer");
+      if (!navbarRoot) return;
+
+      const toggleBtn = navbarRoot.querySelector(".bl-nav-toggle");
+      const mobileMenu = navbarRoot.querySelector(".bl-mobile-menu");
+
+      if (!toggleBtn || !mobileMenu) return;
+
+      toggleBtn.addEventListener("click", function () {
+        const isOpen = toggleBtn.classList.contains("is-open");
+        if (isOpen) {
+          toggleBtn.classList.remove("is-open");
+          mobileMenu.classList.remove("is-open");
+        } else {
+          toggleBtn.classList.add("is-open");
+          mobileMenu.classList.add("is-open");
+        }
+      });
+    }
+
+    // MODAL + CONTACT FORM
+    (function setupModal() {
+      const modal = document.getElementById("enquiryModal");
+      const modalBody = document.getElementById("enquiryModalBody");
+      const closeBtn = document.getElementById("enquiryModalClose");
+      let formLoaded = false;
+
+      function openModal() {
+        if (!formLoaded) {
+          fetch("contact-form.html")
+            .then(res => res.text())
+            .then(html => {
+              modalBody.innerHTML = html;
+              formLoaded = true;
+            })
+            .catch(err => console.error("Error loading contact form:", err));
+        }
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      // All "Click here to..." buttons & .js-open-enquiry elements
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".js-open-enquiry")) {
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+      }
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+    })();
+
+    // GALLERY LOGIC
+    (function scissorGallery() {
+      const mainImg = document.getElementById("galleryMainImage");
+      const captionEl = document.getElementById("galleryCaption");
+      const thumbs = document.querySelectorAll(".gallery-thumb");
+
+      if (!mainImg || !captionEl || !thumbs.length) return;
+
+      thumbs.forEach(function (thumb) {
+        thumb.addEventListener("click", function () {
+          const src = thumb.getAttribute("data-src");
+          const caption = thumb.getAttribute("data-caption") || "";
+          if (src) {
+            mainImg.src = src;
+          }
+          captionEl.textContent = caption;
+          thumbs.forEach(t => t.classList.remove("active"));
+          thumb.classList.add("active");
+        });
+      });
+    })();
+
+    // SCROLL REVEAL
+    (function scrollReveal() {
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach(el => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      revealEls.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

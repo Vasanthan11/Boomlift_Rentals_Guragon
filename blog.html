@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog – BoomLift Rentals Gurgaon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bl-red: #8E1616;
+      --bl-black: #000000;
+      --bl-gold: #E8C999;
+      --bl-cream: #F8EEDF;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0a0505;
+      color: #F8EEDF;
+      line-height: 1.5;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .band {
+      width: 100%;
+      padding: 2.6rem 1rem 3rem;
+    }
+
+    .band-hero {
+      padding-top: 1.7rem;
+      background: radial-gradient(circle at top left, rgba(232,201,153,0.25), #000000 55%, #0d0606 100%);
+    }
+
+    .band-list {
+      background: #F8EEDF;
+      color: #2b1812;
+    }
+
+    .band-contact-inline {
+      background: transparent;
+      padding-bottom: 0;
+    }
+
+    .bl-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    section.page-section {
+      margin-bottom: 3.2rem;
+    }
+
+    /* BUTTONS */
+    .bl-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.85);
+      background: var(--bl-red);
+      color: var(--bl-cream);
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      white-space: normal;
+      text-align: center;
+    }
+
+    .bl-btn span {
+      font-size: 0.95rem;
+    }
+
+    .bl-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 18px 40px rgba(0,0,0,0.7);
+      background: #a71c1c;
+      border-color: #F8EEDF;
+    }
+
+    .bl-btn--ghost-light {
+      background: transparent;
+      color: #F8EEDF;
+      border-color: rgba(232,201,153,0.7);
+      box-shadow: none;
+    }
+
+    .bl-btn--ghost-light:hover {
+      background: rgba(232,201,153,0.14);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.6);
+    }
+
+    .bl-btn--outline-red {
+      background: transparent;
+      color: var(--bl-red);
+      border-color: rgba(142,22,22,0.7);
+      box-shadow: none;
+    }
+
+    .bl-btn--outline-red:hover {
+      background: rgba(142,22,22,0.08);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.3);
+    }
+
+    @media (max-width: 520px) {
+      .bl-btn {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    /* SCROLL REVEAL */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+
+    .reveal.reveal-from-left {
+      transform: translateX(-40px);
+    }
+
+    .reveal.reveal-from-right {
+      transform: translateX(40px);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateX(0) translateY(0);
+    }
+
+    /* SECTION HEADERS */
+    .section-eyebrow {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #E8C999;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-title {
+      font-size: 1.6rem;
+      margin-bottom: 0.4rem;
+      color: #ffffff;
+    }
+
+    .section-subtitle {
+      font-size: 0.92rem;
+      color: #d7c3aa;
+      max-width: 640px;
+    }
+
+    .band-list .section-eyebrow {
+      color: #8E1616;
+    }
+
+    .band-list .section-title {
+      color: #2b1812;
+    }
+
+    .band-list .section-subtitle {
+      color: #5e4536;
+    }
+
+    /* HERO FEATURED BLOG – like reference design */
+    .hero-layout {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 2.2rem;
+      align-items: stretch;
+    }
+
+    .hero-layout::before {
+      content: "02";
+      position: absolute;
+      left: -0.2rem;
+      top: 0.6rem;
+      font-size: 9rem;
+      font-weight: 700;
+      color: rgba(255,255,255,0.04);
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    .hero-left {
+      position: relative;
+      z-index: 1;
+      padding-top: 1rem;
+    }
+
+    .hero-crumbs {
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #7d6f62;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.7rem;
+      font-size: 0.8rem;
+      color: #b9a999;
+    }
+
+    .hero-author-avatar {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(232,201,153,0.7);
+    }
+
+    .hero-author-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-meta-name {
+      font-weight: 500;
+      color: #f4e1cc;
+    }
+
+    .hero-meta-dot {
+      width: 3px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(232,201,153,0.8);
+    }
+
+    .hero-title-main {
+      font-size: 2.1rem;
+      line-height: 1.2;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 0.7rem;
+    }
+
+    .hero-excerpt {
+      font-size: 0.9rem;
+      color: #d7c3aa;
+      max-width: 460px;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-excerpt p + p {
+      margin-top: 0.5rem;
+    }
+
+    .hero-read-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 1.1rem;
+    }
+
+    .hero-read-link {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: #E8C999;
+      cursor: pointer;
+    }
+
+    .hero-read-link:hover {
+      color: #ffffff;
+    }
+
+    .hero-category-line {
+      margin-top: 2.1rem;
+      font-size: 0.76rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #6f6155;
+    }
+
+    .hero-right {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-frame {
+      position: relative;
+      border-radius: 32px;
+      overflow: hidden;
+      max-height: 420px;
+      width: 100%;
+      box-shadow: 0 32px 70px rgba(0,0,0,0.9);
+    }
+
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.45s ease-out;
+      cursor: pointer;
+    }
+
+    .hero-image-frame:hover img {
+      transform: scale(1.06);
+    }
+
+    .hero-slider-strip {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 1.3rem;
+      margin-inline: auto;
+      max-width: 430px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: linear-gradient(90deg, rgba(0,0,0,0.75), rgba(142,22,22,0.92), rgba(232,201,153,0.95));
+      display: flex;
+      align-items: stretch;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.85);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-slider-label {
+      flex: 1.3;
+      padding: 0.7rem 1.1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: #F8EEDF;
+    }
+
+    .hero-slider-label span:first-child {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.9;
+      margin-bottom: 0.15rem;
+    }
+
+    .hero-slider-label strong {
+      font-size: 0.92rem;
+    }
+
+    .hero-slider-index {
+      flex: 0.5;
+      padding: 0.7rem 0.9rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #f4e1cc;
+      border-left: 1px solid rgba(248,238,223,0.4);
+    }
+
+    .hero-slider-arrow {
+      flex: 0.4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      border-left: 1px solid rgba(248,238,223,0.4);
+      background: rgba(232,201,153,0.1);
+    }
+
+    .hero-slider-arrow:hover {
+      background: rgba(248,238,223,0.22);
+    }
+
+    .hero-slider-arrow span {
+      transform: translateX(2px);
+    }
+
+    /* BLOG LIST SECTION */
+    .blog-list-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .section-list-header {
+      margin-bottom: 1.8rem;
+    }
+
+    .section-list-header .section-eyebrow {
+      color: #8E1616;
+    }
+
+    .section-list-header .section-title {
+      color: #2b1812;
+    }
+
+    .section-list-header .section-subtitle {
+      color: #5e4536;
+      max-width: 680px;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .blog-card {
+      background: #ffffff;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(142,22,22,0.14);
+      box-shadow: 0 16px 34px rgba(0,0,0,0.18);
+      display: flex;
+      flex-direction: column;
+      min-height: 260px;
+      position: relative;
+    }
+
+    .blog-card-media {
+      height: 290px;
+      overflow: hidden;
+    }
+
+    .blog-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.03);
+      transition: transform 0.35s ease-out;
+    }
+
+    .blog-card:hover .blog-card-media img {
+      transform: scale(1.07);
+    }
+
+    .blog-card-body {
+      padding: 1rem 1rem 1.1rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .blog-card-meta {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #8E1616;
+    }
+
+    .blog-card h3 {
+      font-size: 1rem;
+      color: #2b1812;
+    }
+
+    .blog-card-excerpt {
+      font-size: 0.85rem;
+      color: #5f4334;
+      flex: 1;
+    }
+
+    .blog-card-footer {
+      margin-top: 0.6rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: #a07848;
+    }
+
+    .blog-card-footer span {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.2rem;
+    }
+
+    .blog-card-footer .blog-read-link {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: #8E1616;
+      cursor: pointer;
+    }
+
+    .blog-card-footer .blog-read-link:hover {
+      color: #2b1812;
+    }
+
+    .blog-card-overlay-btn {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 0 1rem 0.9rem;
+      display: flex;
+      justify-content: flex-start;
+      pointer-events: none;
+    }
+
+    .blog-card-overlay-btn .bl-btn {
+      pointer-events: auto;
+      padding-inline: 1rem;
+      font-size: 0.75rem;
+      box-shadow: 0 12px 26px rgba(0,0,0,0.45);
+    }
+
+    /* MODAL */
+    .bl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1500;
+    }
+
+    .bl-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .bl-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 95vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      background: transparent;
+      position: relative;
+    }
+
+    .bl-modal-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      z-index: 2000;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.9);
+      background: rgba(0,0,0,0.8);
+      color: #F8EEDF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.05rem;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s ease;
+    }
+
+    .bl-modal-close:hover {
+      background: rgba(232,201,153,0.15);
+      transform: translateY(-1px);
+    }
+
+    #navbarContainer,
+    #footerContainer {
+      width: 100%;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 960px) {
+      .hero-layout {
+        grid-template-columns: 1fr;
+        gap: 1.8rem;
+      }
+
+      .hero-layout::before {
+        font-size: 7rem;
+        top: -0.3rem;
+      }
+
+      .hero-right {
+        max-width: 520px;
+        margin-inline: auto;
+      }
+
+      .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .band {
+        padding-inline: 0.9rem;
+      }
+
+      .hero-layout::before {
+        font-size: 5.6rem;
+        left: 0;
+      }
+
+      .hero-title-main {
+        font-size: 1.7rem;
+      }
+
+      .hero-slider-strip {
+        max-width: 100%;
+        left: 0.7rem;
+        right: 0.7rem;
+      }
+
+      .blog-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .section-subtitle {
+        font-size: 0.88rem;
+      }
+      
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbarContainer"></div>
+
+  <main>
+
+    <!-- SECTION 1: FEATURED BLOG HERO -->
+    <section class="band band-hero">
+      <div class="bl-shell page-section reveal reveal-from-left hero-layout">
+
+        <div class="hero-left">
+          <div class="hero-crumbs">Blog • BoomLift Rentals Gurgaon</div>
+
+          <div class="hero-meta-row">
+            <div class="hero-author-avatar">
+              <!-- <img src="./images/new6.webp" alt="Author portrait"> -->
+            </div>
+            <div>
+              <div class="hero-meta-name">Operations Team • Gurgaon</div>
+              <div style="font-size:0.76rem; display:flex; align-items:center; gap:0.35rem;">
+                <span>31 March 2025</span>
+                <span class="hero-meta-dot"></span>
+                <span>Safety & planning</span>
+              </div>
+            </div>
+          </div>
+
+          <h1 class="hero-title-main">
+            Always be safe at height and keep projects moving.
+          </h1>
+
+          <div class="hero-excerpt">
+            <p>
+              Work at height doesn’t have to slow down your schedule. With the right boom and scissor
+              lifts, you can keep crews productive while protecting people and property.
+            </p>
+            <p>
+              In this article we share simple checks you can follow before starting your shift
+              with any boom lift, scissor lift, man lift or cherry picker on site.
+            </p>
+          </div>
+
+          <div class="hero-read-row">
+            <div class="hero-read-link js-open-enquiry">
+              Click here to get this checklist for your team
+            </div>
+            <button class="bl-btn bl-btn--ghost-light js-open-enquiry">
+              
+              Click here to send your enquiry from this blog
+            </button>
+          </div>
+
+          <div class="hero-category-line">
+            POPULAR IN THE BLOG • WORK AT HEIGHT GUIDES
+          </div>
+        </div>
+
+        <aside class="hero-right reveal reveal-from-right">
+          <div class="hero-image-frame js-open-enquiry">
+            <img src="./images/new6.webp" alt="Person looking out, representing confidence in safe work at height">
+            <div class="hero-slider-strip">
+              <div class="hero-slider-label">
+                <span>03 • FEATURED POST</span>
+                <strong>Planning boom and scissor lift work at height in Gurgaon.</strong>
+              </div>
+              <div class="hero-slider-index">
+                <div>Next</div>
+                <div style="font-size:0.78rem; opacity:0.9;">Blog insight</div>
+              </div>
+              <div class="hero-slider-arrow js-open-enquiry" aria-label="Open enquiry form">
+                <span>➜</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+      </div>
+    </section>
+
+    <!-- SECTION 2: BLOG GRID (6 POSTS) -->
+    <section class="band band-list">
+      <div class="blog-list-shell page-section reveal reveal-from-right">
+        <div class="section-list-header">
+          <div class="section-eyebrow">Insights from our rental team</div>
+          <h2 class="section-title">Blog articles on safe, efficient access equipment use.</h2>
+          <p class="section-subtitle">
+            Read short, practical posts on choosing the right boom and scissor lifts, planning work
+            at height, coordinating with operators and keeping your project in control.
+          </p>
+        </div>
+
+        <div class="blog-grid">
+          <!-- Blog card 1 -->
+          <article class="blog-card">
+            <div class="blog-card-media js-open-enquiry">
+              <img src="./images/004.webp" alt="Boom lift at a commercial building at night">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">Boom lifts • planning</div>
+              <h3>5 details to share before you rent a boom lift.</h3>
+              <p class="blog-card-excerpt">
+                Site photos, working height, outreach, ground condition and access routes help us
+                suggest the safest boom lift for your Gurgaon project.
+              </p>
+              <div class="blog-card-footer">
+                <span>3 min read</span>
+                <span class="blog-read-link js-open-enquiry">
+                  Click here to discuss your boom lift job
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog card 2 -->
+          <article class="blog-card">
+            <div class="blog-card-media js-open-enquiry">
+              <img src="./images/sci08.webp" alt="Scissor lift working inside a warehouse">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">Scissor lifts • warehouses</div>
+              <h3>Choosing the right scissor lift for racking work.</h3>
+              <p class="blog-card-excerpt">
+                Learn how aisle width, platform capacity and lift height affect which scissor lift
+                works best in your warehouse or distribution centre.
+              </p>
+              <div class="blog-card-footer">
+                <span>4 min read</span>
+                <span class="blog-read-link js-open-enquiry">
+                  Click here to get a scissor lift suggestion
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog card 3 -->
+          <article class="blog-card">
+            <div class="blog-card-media js-open-enquiry">
+              <img src="./images/cherry.jpg" alt="Cherry picker working on street lighting">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">Cherry pickers • mobility</div>
+              <h3>When cherry pickers beat fixed boom lifts.</h3>
+              <p class="blog-card-excerpt">
+                For signage, lighting and utilities across multiple spots, truck-mounted cherry
+                pickers can save you time and mobilization cost.
+              </p>
+              <div class="blog-card-footer">
+                <span>3 min read</span>
+                <span class="blog-read-link js-open-enquiry">
+                  Click here to plan a cherry picker route
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog card 4 -->
+          <article class="blog-card">
+            <div class="blog-card-media js-open-enquiry">
+              <img src="./images/004.webp" alt="Operator standing in a boom lift basket with harness">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">Safety • operators</div>
+              <h3>Simple pre-start checks for every lift.</h3>
+              <p class="blog-card-excerpt">
+                A quick walk-around, ground scan and control test before each shift keeps the
+                machine and your team safer at height.
+              </p>
+              <div class="blog-card-footer">
+                <span>5 min read</span>
+                <span class="blog-read-link js-open-enquiry">
+                  Click here to receive our pre-start checklist
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog card 5 -->
+          <article class="blog-card">
+            <div class="blog-card-media js-open-enquiry">
+              <img src="./images/man01.webp" alt="Scissor lift in an atrium of a mall">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">Fit-outs • malls</div>
+              <h3>Working around shoppers and operating hours.</h3>
+              <p class="blog-card-excerpt">
+                See how planned timings, barricading and clear communication make lift rentals
+                smoother in busy malls and commercial spaces.
+              </p>
+              <div class="blog-card-footer">
+                <span>4 min read</span>
+                <span class="blog-read-link js-open-enquiry">
+                  Click here to schedule a mall fit-out slot
+                </span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Blog card 6 -->
+          <article class="blog-card">
+            <div class="blog-card-media js-open-enquiry">
+              <img src="./images/new4.webp" alt="Industrial plant at sunset with access platforms">
+            </div>
+            <div class="blog-card-body">
+              <div class="blog-card-meta">Industrial • shutdowns</div>
+              <h3>Coordinating multiple lifts during shutdowns.</h3>
+              <p class="blog-card-excerpt">
+                Tips from our rental team on staging, machine movement and communication when
+                several lifts are working in the same plant.
+              </p>
+              <div class="blog-card-footer">
+                <span>6 min read</span>
+                <span class="blog-read-link js-open-enquiry">
+                  Click here to talk through your shutdown plan
+                </span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INLINE CONTACT FORM AT BOTTOM -->
+    <section class="band band-contact-inline">
+      <div id="inlineContactForm" class="reveal"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footerContainer"></div>
+
+  <!-- MODAL FOR CONTACT FORM -->
+  <div class="bl-modal-backdrop" id="enquiryModal" aria-hidden="true">
+    <div class="bl-modal">
+      <button class="bl-modal-close" id="enquiryModalClose" aria-label="Close enquiry form">✕</button>
+      <div class="bl-modal-body" id="enquiryModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // LOAD NAVBAR, FOOTER, INLINE CONTACT FORM
+    (function loadFragments() {
+      function loadInto(url, selector, callback) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            el.innerHTML = html;
+            if (typeof callback === "function") callback();
+          })
+          .catch(err => console.error("Error loading fragment:", url, err));
+      }
+
+      loadInto("navbar.html", "#navbarContainer", initNavbarToggle);
+      loadInto("footer.html", "#footerContainer");
+      loadInto("contact-form.html", "#inlineContactForm");
+    })();
+
+    // NAVBAR HAMBURGER
+    function initNavbarToggle() {
+      const navbarRoot = document.querySelector("#navbarContainer");
+      if (!navbarRoot) return;
+
+      const toggleBtn = navbarRoot.querySelector(".bl-nav-toggle");
+      const mobileMenu = navbarRoot.querySelector(".bl-mobile-menu");
+
+      if (!toggleBtn || !mobileMenu) return;
+
+      toggleBtn.addEventListener("click", function () {
+        const isOpen = toggleBtn.classList.contains("is-open");
+        if (isOpen) {
+          toggleBtn.classList.remove("is-open");
+          mobileMenu.classList.remove("is-open");
+        } else {
+          toggleBtn.classList.add("is-open");
+          mobileMenu.classList.add("is-open");
+        }
+      });
+    }
+
+    // MODAL + CONTACT FORM
+    (function setupModal() {
+      const modal = document.getElementById("enquiryModal");
+      const modalBody = document.getElementById("enquiryModalBody");
+      const closeBtn = document.getElementById("enquiryModalClose");
+      let formLoaded = false;
+
+      function openModal() {
+        if (!formLoaded) {
+          fetch("contact-form.html")
+            .then(res => res.text())
+            .then(html => {
+              modalBody.innerHTML = html;
+              formLoaded = true;
+            })
+            .catch(err => console.error("Error loading contact form:", err));
+        }
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      // all "Click here to ..." and image-strip elements using .js-open-enquiry
+      document.addEventListener("click", function (e) {
+        if (e.target.closest(".js-open-enquiry")) {
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeModal);
+      }
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeModal();
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+    })();
+
+    // SCROLL REVEAL
+    (function scrollReveal() {
+      const revealEls = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        revealEls.forEach(el => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.18 });
+
+      revealEls.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>

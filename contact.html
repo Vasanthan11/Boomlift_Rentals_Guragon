@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Us – BoomLift Rentals Gurgaon</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bl-red: #8E1616;
+      --bl-black: #000000;
+      --bl-gold: #E8C999;
+      --bl-cream: #F8EEDF;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #F8EEDF;
+      color: var(--bl-black);
+      line-height: 1.5;
+    }
+
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+
+    .bl-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    section {
+      padding: 3.2rem 0;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--bl-red);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-title {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--bl-black);
+    }
+
+    .section-subtitle {
+      font-size: 1rem;
+      max-width: 600px;
+      margin-bottom: 1.5rem;
+      color: #4b3628;
+    }
+
+    .bl-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.6rem 1.6rem;
+      border-radius: 999px;
+      background: var(--bl-red);
+      color: var(--bl-cream);
+      border: 1px solid var(--bl-red);
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35);
+      cursor: pointer;
+      transition: 0.15s ease;
+      text-align: center;
+      white-space: normal;
+    }
+    .bl-btn:hover { background: #a61c1c; }
+
+    @media (max-width: 520px) {
+      .bl-btn { width: 100%; }
+    }
+
+    /* SECTION 1 – CONTACT INTRO (2-COLUMN) */
+    .contact-hero-wrap {
+      background: radial-gradient(circle at top left, rgba(232,201,153,0.3), #F8EEDF 70%);
+    }
+
+    .contact-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .contact-hero-img {
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.32);
+    }
+
+    .contact-hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    @media (max-width: 900px) {
+      .contact-hero {
+        grid-template-columns: 1fr;
+      }
+      .contact-hero-img {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+    }
+
+    /* SECTION 2 – RED CTA BAND */
+    .cta-band {
+      background: var(--bl-red);
+      color: var(--bl-cream);
+      text-align: center;
+    }
+
+    .cta-band .section-eyebrow { color: var(--bl-cream); }
+    .cta-band .section-title { color: var(--bl-cream); }
+
+    .cta-band p {
+      max-width: 640px;
+      margin: 0 auto 1.5rem;
+      font-size: 1.02rem;
+    }
+
+    /* SECTION 3 – FULL-WIDTH BLACK→SANDAL GRADIENT BAND */
+    .contact-inline-band {
+      width: 100%;
+      padding: 3rem 0 3.4rem;
+      background: linear-gradient(115deg, #F8EEDF 0%, #E8C999 25%, #000000 100%);
+    }
+
+   
+
+    /* MODAL */
+    .bl-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      z-index: 1500;
+    }
+    .bl-modal-backdrop.is-open { display: flex; }
+
+    .bl-modal {
+      width: 100%;
+      max-width: 980px;
+      max-height: 95vh;
+      overflow-y: auto;
+      border-radius: 22px;
+      background: transparent;
+      position: relative;
+    }
+
+    .bl-modal-close {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.9rem;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid rgba(232,201,153,0.9);
+      background: rgba(0,0,0,0.8);
+      color: var(--bl-cream);
+      cursor: pointer;
+    }
+
+    #navbarContainer,
+    #footerContainer {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <div id="navbarContainer"></div>
+
+  <main>
+
+    <!-- SECTION 1 – CONTACT INTRO (TEXT LEFT + IMAGE RIGHT) -->
+    <section class="contact-hero-wrap reveal">
+      <div class="bl-shell contact-hero">
+        <div>
+          <div class="section-eyebrow">Contact us</div>
+          <h1 class="section-title">Get in touch with our rental team</h1>
+          <p class="section-subtitle">
+            Whether you need boom lifts, scissor lifts, cherry pickers or man lifts, our team in Gurgaon
+            will help you select the safest access equipment for your site.
+          </p>
+          <button class="bl-btn js-open-enquiry">
+            Click here to send your enquiry
+          </button>
+        </div>
+
+        <div class="contact-hero-img">
+          <!-- Replace with your real image -->
+          <img src="./images/new7.webp" alt="Rental support team in Gurgaon">
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2 – RED CTA BAND -->
+    <section class="cta-band reveal">
+      <div class="bl-shell">
+        <div class="section-eyebrow">Talk to our team</div>
+        <h2 class="section-title">Let us help your project move faster.</h2>
+        <p>
+          Share your working height, location and expected duration. We’ll suggest the right boom or
+          scissor lift and coordinate mobilisation for your Gurgaon site.
+        </p>
+        <button class="bl-btn js-open-enquiry" style="background:var(--bl-gold); color:var(--bl-black); border-color:var(--bl-gold);">
+          Click here to get a quick quote
+        </button>
+      </div>
+    </section>
+
+    <!-- SECTION 3 – FULL-WIDTH GRADIENT CONTACT FORM (BLACK + SANDAL) -->
+    <section class="band band-contact-inline">
+      <div id="inlineContactForm" class="reveal"></div>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <div id="footerContainer"></div>
+
+  <!-- POPUP CONTACT FORM MODAL -->
+  <div class="bl-modal-backdrop" id="enquiryModal" aria-hidden="true">
+    <div class="bl-modal">
+      <button class="bl-modal-close" id="enquiryModalClose" aria-label="Close enquiry form">✕</button>
+      <div class="bl-modal-body" id="enquiryModalBody"></div>
+    </div>
+  </div>
+
+  <script>
+    // Load navbar, footer, and inline contact form
+    (function loadFragments() {
+      function loadInto(url, selector, callback) {
+        const el = document.querySelector(selector);
+        if (!el) return;
+        fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            el.innerHTML = html;
+            if (typeof callback === "function") callback();
+          })
+          .catch(err => console.error("Error loading fragment:", url, err));
+      }
+
+      loadInto("navbar.html", "#navbarContainer", initNavbarToggle);
+      loadInto("footer.html", "#footerContainer");
+      loadInto("contact-form.html", "#inlineContactForm");
+    })();
+
+    // Navbar hamburger
+    function initNavbarToggle() {
+      const navbarRoot = document.querySelector("#navbarContainer");
+      if (!navbarRoot) return;
+      const toggleBtn = navbarRoot.querySelector(".bl-nav-toggle");
+      const mobileMenu = navbarRoot.querySelector(".bl-mobile-menu");
+      if (!toggleBtn || !mobileMenu) return;
+      toggleBtn.addEventListener("click", () => {
+        toggleBtn.classList.toggle("is-open");
+        mobileMenu.classList.toggle("is-open");
+      });
+    }
+
+    // Modal + popup contact form
+    (function setupModal() {
+      const modal = document.getElementById("enquiryModal");
+      const modalBody = document.getElementById("enquiryModalBody");
+      const closeBtn = document.getElementById("enquiryModalClose");
+      let formLoaded = false;
+
+      function openModal() {
+        if (!formLoaded) {
+          fetch("contact-form.html")
+            .then(res => res.text())
+            .then(html => {
+              modalBody.innerHTML = html;
+              formLoaded = true;
+            })
+            .catch(err => console.error("Error loading contact form:", err));
+        }
+        modal.classList.add("is-open");
+        modal.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+      }
+
+      function closeModal() {
+        modal.classList.remove("is-open");
+        modal.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+      }
+
+      document.addEventListener("click", (e) => {
+        if (e.target.closest(".js-open-enquiry")) {
+          e.preventDefault();
+          openModal();
+        }
+      });
+
+      if (closeBtn) closeBtn.addEventListener("click", closeModal);
+      modal.addEventListener("click", (e) => {
+        if (e.target === modal) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && modal.classList.contains("is-open")) {
+          closeModal();
+        }
+      });
+    })();
+
+    // Scroll reveal
+    (function scrollReveal() {
+      const els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        els.forEach(el => el.classList.add("visible"));
+        return;
+      }
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      els.forEach(el => observer.observe(el));
+    })();
+  </script>
+</body>
+</html>
